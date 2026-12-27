@@ -6,17 +6,6 @@ const detectGitDir = require('./git-dir');
 // Hard to catch this output if there's no new-line after the script runs.
 process.on('exit', () => console.log());
 
-function env(name) {
-	if (!process.env[name]) {
-		throw new Error(`Required environment variable is empty or not defined - are you using an NPM-compatible package manager?: ${name}`);
-	}
-
-	return process.env[name];
-}
-
-const nodeBin = env('npm_node_execpath');
-const packageManagerBin = env('npm_execpath');
-
 const gitDir = detectGitDir();
 
 if (!gitDir || !fs.existsSync(gitDir) || !fs.statSync(gitDir).isDirectory()) {
@@ -30,11 +19,17 @@ const hooksDir = path.join(gitDir, 'hooks');
 function uninstallHook(name) {
 	const hookPath = path.join(hooksDir, name);
 
-	if (!fs.existsSync(hookPath)) {
-		return;
+	let stats;
+	try {
+		stats = fs.lstatSync(hookPath);
+	} catch (err) {
+		if (err.code === 'ENOENT') {
+			return;
+		}
+		throw err;
 	}
 
-	const isOneOfOurs = fs.lstatSync(hookPath).isSymbolicLink() && fs.readlinkSync(hookPath).match(/\.\/_do_hook(\.cjs)?/);
+	const isOneOfOurs = stats.isSymbolicLink() && fs.readlinkSync(hookPath).match(/\.\/_do_hook(\.cjs)?/);
 
 	if (!isOneOfOurs) {
 		console.error(`△  @drylikov/git-hooks: hook '${name}' appears to be a user-defined hook; skipping: ${hookPath}`);
@@ -67,18 +62,15 @@ function uninstallHook(name) {
 	'sendemail-validate'
 ].forEach(uninstallHook);
 
-function removeIfExists(path) {
-	if (fs.existsSync(path)) {
-		fs.unlinkSync(path);
+function removeIfExists(filePath) {
+	if (fs.existsSync(filePath)) {
+		fs.unlinkSync(filePath);
 	}
 }
 
 removeIfExists(path.join(hooksDir, '_do_hook.cjs'));
 removeIfExists(path.join(hooksDir, '_detect_package_hooks.cjs'));
-// XXX The following are legacy paths that should also be removed
-// XXX if they are found. This will help migration to the new commonjs
-// XXX extenions. See https://github.com/vercel/git-hooks/pull/7.
-// XXX These checks will most likely be removed at a later date.
+// Legacy paths without .cjs extension (migration cleanup).
 removeIfExists(path.join(hooksDir, '_do_hook'));
 removeIfExists(path.join(hooksDir, '_detect_package_hooks'));
 
