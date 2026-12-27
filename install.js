@@ -47,7 +47,7 @@ fi
 
 export ZEIT_GITHOOKS_RUNNING=1
 
-arg0="$(basename \${0})"
+arg0="$(basename "\${0}")"
 
 if [[ "\${arg0}" == "_do_hook.cjs" ]]; then
 	echo "You probably didn't mean to call this directly." >&2
