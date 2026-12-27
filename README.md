@@ -1,4 +1,8 @@
-Git-hooks
+# Git-hooks
+
+[![npm version](https://img.shields.io/npm/v/@drylikov/git-hooks.svg)](https://www.npmjs.com/package/@drylikov/git-hooks)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 
 
 ![](screenshot.png)
@@ -60,3 +64,8 @@ will be the only hook that is executed.
 > &#42;Caveat: The package manager needs to be npm compliant in terms of environment variables.
 > Worst case, define the environment variables `npm_node_execpath` (node binary) and `npm_execpath` (package manager entry point)
 > as environment variables prior to installing.
+> 
+
+## License
+
+[MIT](./LICENSE) © [Denis Rylikov](https://github.com/drylikov)
