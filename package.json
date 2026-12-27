@@ -1,9 +1,9 @@
 {
-  "name": "@vercel/git-hooks",
+  "name": "@drylikov/git-hooks",
   "version": "1.0.0",
   "description": "No nonsense Git hook management",
-  "repository": "vercel/git-hooks",
-  "author": "Josh Junon <josh@junon.me>",
+  "repository": "drylikov/git-hooks",
+  "author": "Denis Rylikov <>",
   "license": "MIT",
   "main": "null.js",
   "scripts": {
