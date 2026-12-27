@@ -1,14 +1,32 @@
 {
   "name": "@drylikov/git-hooks",
   "version": "1.0.0",
-  "description": "No nonsense Git hook management",
-  "repository": "drylikov/git-hooks",
-  "author": "Denis Rylikov <>",
+  "description": "Zero-dependency Git hook manager for Node.js supporting npm, Yarn, and pnpm.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/drylikov/Git-hooks.git"
+  },
+  "bugs": {
+    "url": "https://github.com/drylikov/Git-hooks/issues"
+  },
+  "homepage": "https://github.com/drylikov/Git-hooks",
+  "author": "Denis Rylikov",
   "license": "MIT",
   "main": "null.js",
+  "keywords": [
+    "git",
+    "git-hooks",
+    "hooks",
+    "pre-commit",
+    "pre-push",
+    "npm",
+    "yarn",
+    "pnpm"
+  ],
   "scripts": {
     "install": "node ./install.js",
-    "uninstall": "node ./uninstall.js"
+    "uninstall": "node ./uninstall.js",
+    "check": "node --check install.js && node --check uninstall.js && node --check git-dir.js && node --check null.js"
   },
   "files": [
     "install.js",
