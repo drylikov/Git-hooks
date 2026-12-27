@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check syntax
+        run: npm run check
+
+      - name: Smoke-test module exports
+        run: |
+          node -e "const detect = require('./git-dir.js'); if (typeof detect !== 'function') throw new Error('Expected function export');"
+          node -e "require('./null.js');"
