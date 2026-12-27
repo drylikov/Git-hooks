@@ -7,39 +7,33 @@
 
 ![](screenshot.png)
 
+
+> Zero-dependency Git hook manager for Node.js supporting npm, Yarn, and pnpm.
+
+
 ## Usage
 
-Install this module, preferably as a dev-dependency:
+Install as a dev dependency:
 
-```console
+```bash
+npm install --save-dev @drylikov/git-hooks
+# or
 yarn add --dev @drylikov/git-hooks
+# or
+pnpm add --save-dev @drylikov/git-hooks
 ```
 
-That's it. You can now use the module in two ways:
+Define a hook in `package.json` using `"scripts"`:
 
 ```json
 {
   "scripts": {
-    "git-pre-commit": "eslint"
+    "git-pre-commit": "eslint ."
   }
 }
 ```
 
-The above will run a single command line, just like running `npm run git-pre-commit` or `yarn git-pre-commit`,
-every time you `git commit`.
-
-Alternatively, if you'd like to run several scripts in succession upon a hook, you may define a `git` top-level
-property and specify an array of scripts to run:
-
-```json
-{
-  "git": {
-    "pre-commit": "lint"
-  }
-}
-```
-
-or
+Or run one or more scripts sequentially via a top-level `"git"` property:
 
 ```json
 {
@@ -49,22 +43,22 @@ or
 }
 ```
 
-Note that any `"scripts"` hooks supplant any corresponding `"git"` hooks. That is to say, if you define both a
-`{"scripts": {"git-pre-commit": "..."}}` hook and a `{"git": {"pre-commit": []}}` hook, the hook in `"scripts"`
-will be the only hook that is executed.
+> Note: `"scripts"` hooks (`git-<hook>`) take precedence over matching entries in `"git"`.
 
-## Why? There are hundreds of these.
+## Why Git-hooks?
 
-- No dependencies
-- Supports NPM, Yarn, &lt;insert package manager&gt; - this package will detect and use whatever package manager you installed it with&#42;
-- Tiny footprint - two script files and a couple of symlinks
-- Existing hook / anti-overwrite checks are very reliable since two proprietary scripts are added and all of 'our' hooks are just symlinks
-  to those, so there's virtually no way the uninstall script will mistake a pre-existing hook for its own
+- **Zero dependencies** — tiny footprint with two helper scripts and symlinks
+- **Package manager agnostic** — works with npm, Yarn, pnpm, and any npm-compatible manager*
+- **Safe uninstall** — checks symlink targets so user-defined hooks are never overwritten or deleted
 
-> &#42;Caveat: The package manager needs to be npm compliant in terms of environment variables.
-> Worst case, define the environment variables `npm_node_execpath` (node binary) and `npm_execpath` (package manager entry point)
-> as environment variables prior to installing.
-> 
+> *Requires standard npm-compatible `npm_node_execpath` and `npm_execpath` environment variables during installation.
+
+## Development
+
+```bash
+npm run check   # Syntax check all JavaScript files
+```
+
 
 ## License
 
