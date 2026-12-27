@@ -1,6 +1,6 @@
 # Git-hooks
 
-[![npm version](https://img.shields.io/npm/v/@drylikov/git-hooks.svg)](https://www.npmjs.com/package/@drylikov/git-hooks)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 
